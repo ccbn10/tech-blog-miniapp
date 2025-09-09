@@ -6,6 +6,7 @@
     "ignore": [],
     "include": []
   },
+  "cloudfunctionRoot": "cloud-functions/",
   "setting": {
     "coverView": true,
     "es6": true,
@@ -24,5 +25,6 @@
   "editorSetting": {
     "tabIndent": "insertSpaces",
     "tabSize": 2
-  }
+  },
+  "cloudfunctionTemplateRoot": "cloudfunctionTemplate/"
 }

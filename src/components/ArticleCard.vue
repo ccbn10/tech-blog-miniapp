@@ -1,3 +1,11 @@
+<!--
+ * @Author: zhangfulin.ex zhangfulin.ex@hx-partners.com
+ * @Date: 2025-09-08 14:58:30
+ * @LastEditors: zhangfulin.ex zhangfulin.ex@hx-partners.com
+ * @LastEditTime: 2025-09-09 15:16:26
+ * @FilePath: \tech-blog-miniapp\src\components\ArticleCard.vue
+ * @Description: 
+-->
 <template>
   <view class="article-card" @tap="$emit('click')">
     <image v-if="coverUrl" :src="coverUrl" mode="aspectFill" class="cover" />
@@ -11,7 +19,11 @@
 
 <script setup lang="ts">
 defineProps<{ title: string; summary?: string; coverUrl?: string }>();
-// 作为 setup 组件默认导出由 SFC 编译器处理，这里无需额外 export default
+</script>
+
+<script lang="ts">
+import { defineComponent } from 'vue';
+export default defineComponent({});
 </script>
 
 <style scoped>

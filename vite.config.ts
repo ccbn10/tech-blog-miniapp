@@ -29,11 +29,11 @@ export default defineConfig({
   },
   plugins: [
     uni(),
-    visualizer({
-      open: true, // 打包后自动打开浏览器
-      filename: 'stats.html', // 生成的文件名
-      gzipSize: true, // 显示 gzip 压缩后的大小
-      brotliSize: true, // 显示 brotli 压缩后的大小
-    }),
+    // visualizer({
+    //   open: true, // 打包后自动打开浏览器
+    //   filename: 'stats.html', // 生成的文件名
+    //   gzipSize: true, // 显示 gzip 压缩后的大小
+    //   brotliSize: true, // 显示 brotli 压缩后的大小
+    // }),
   ],
 });

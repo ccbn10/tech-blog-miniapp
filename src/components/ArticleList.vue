@@ -2,7 +2,7 @@
  * @Author: zhangfulin.ex zhangfulin.ex@hx-partners.com
  * @Date: 2025-09-08 14:58:37
  * @LastEditors: zhangfulin.ex zhangfulin.ex@hx-partners.com
- * @LastEditTime: 2025-09-08 15:41:06
+ * @LastEditTime: 2025-09-09 15:05:32
  * @FilePath: \tech-blog-miniapp\src\components\ArticleList.vue
  * @Description: 
 -->
@@ -21,6 +21,8 @@
 </template>
 
 <script setup lang="ts">
+import ArticleCard from './ArticleCard.vue';
+
 defineProps<{ items: any[]; loading?: boolean; finished?: boolean }>();
 defineEmits<{ (e: 'item-click', item: any): void }>();
 </script>

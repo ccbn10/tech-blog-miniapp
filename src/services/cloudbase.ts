@@ -1,3 +1,11 @@
+/*
+ * @Author: zhangfulin.ex zhangfulin.ex@hx-partners.com
+ * @Date: 2025-09-08 14:56:55
+ * @LastEditors: zhangfulin.ex zhangfulin.ex@hx-partners.com
+ * @LastEditTime: 2025-09-09 10:20:02
+ * @FilePath: \tech-blog-miniapp\src\services\cloudbase.ts
+ * @Description:
+ */
 export type CloudCallFunctionParams<T = any> = {
   name: string;
   data?: T;
@@ -6,14 +14,21 @@ export type CloudCallFunctionParams<T = any> = {
 export async function callFunction<TReq = any, TRes = any>(params: CloudCallFunctionParams<TReq>): Promise<TRes> {
   if (!params || !params.name) throw new Error('callFunction: name is required');
   // #ifdef MP-WEIXIN
+  console.log('调用云函数:', params.name, '参数:', params.data);
   return new Promise((resolve, reject) => {
     // eslint-disable-next-line @typescript-eslint/ban-ts-comment
     // @ts-ignore
     wx.cloud.callFunction({
       name: params.name,
       data: params.data || {},
-      success: (res: any) => resolve(res.result as TRes),
-      fail: (err: any) => reject(err),
+      success: (res: any) => {
+        console.log('云函数调用成功:', params.name, '返回:', res);
+        resolve(res.result as TRes);
+      },
+      fail: (err: any) => {
+        console.error('云函数调用失败:', params.name, '错误:', err);
+        reject(err);
+      },
     });
   });
   // #endif
@@ -29,8 +44,9 @@ export function initCloud(envId?: string): void {
   // eslint-disable-next-line @typescript-eslint/ban-ts-comment
   // @ts-ignore
   wx.cloud.init({
-    env: envId || 'your-env-id',
+    env: envId || 'cloud1-7gys7k1g1fa559ca',
     traceUser: true,
   });
+  console.log('云开发初始化完成，环境ID:', envId || 'cloud1-7gys7k1g1fa559ca');
   // #endif
 }
