@@ -13,15 +13,32 @@ exports.main = async (event, context) => {
     return { error: '请先登录' };
   }
 
+  if (!articleId) {
+    return { error: '文章ID不能为空' };
+  }
+
   try {
     // 查找用户信息
     const userResult = await db.collection('users').where({ openid: OPENID }).get();
+    let userId;
 
     if (userResult.data.length === 0) {
-      return { error: '用户不存在' };
-    }
+      // 如果用户不存在，自动创建用户
+      console.log('用户不存在，自动创建用户:', OPENID);
+      const createUserResult = await db.collection('users').add({
+        data: {
+          openid: OPENID,
+          createdAt: new Date(),
+          favoriteCount: 0,
+        },
+      });
 
-    const userId = userResult.data[0]._id;
+      userId = createUserResult._id;
+      console.log('用户创建成功:', userId);
+    } else {
+      userId = userResult.data[0]._id;
+      console.log('找到用户:', userId);
+    }
 
     // 检查是否已收藏
     const favoriteResult = await db
@@ -71,6 +88,9 @@ exports.main = async (event, context) => {
     }
   } catch (error) {
     console.error('favorite-toggle error:', error);
-    return { error: error.message };
+    return {
+      error: error.message || '操作失败',
+      success: false,
+    };
   }
 };

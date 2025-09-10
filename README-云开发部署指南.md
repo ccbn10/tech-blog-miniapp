@@ -8,13 +8,16 @@
 2. 右键 → 新建云函数
 3. 依次创建以下云函数（名称必须完全一致）：
    - `article-list`
-   - `article-detail` 
+   - `article-detail`
+   - `article-create`
    - `category-list`
    - `favorite-toggle`
    - `favorite-list`
    - `user-login`
    - `user-profile`
    - `search-suggest`
+   - `init-database`
+   - `image-upload`（可选，用于图片上传处理）
 
 ### 步骤2：上传云函数代码
 1. 将 `cloud-functions/` 目录下对应函数的 `index.js` 内容复制到云函数中

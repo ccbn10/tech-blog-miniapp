@@ -13,12 +13,15 @@ export const useArticleStore = defineStore('article', {
       return res;
     },
     async loadDetail(idOrSlug: string) {
-      if (this.detailMap[idOrSlug]) return this.detailMap[idOrSlug];
+      if (this.detailMap[idOrSlug]) {
+        console.log('从缓存获取文章详情:', idOrSlug);
+        return this.detailMap[idOrSlug];
+      }
+      console.log('开始加载文章详情:', idOrSlug);
       const detail = await fetchArticleDetail(idOrSlug);
+      console.log('文章详情加载完成:', detail);
       this.detailMap[idOrSlug] = detail;
       return detail;
     },
   },
 });
-
-

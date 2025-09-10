@@ -33,10 +33,37 @@ exports.main = async (event, context) => {
       });
 
     // 获取作者信息
-    const authorResult = await db.collection('users').doc(article.authorId).get();
+    let author = null;
+    if (article.authorId) {
+      try {
+        const authorResult = await db.collection('users').doc(article.authorId).get();
+        author = authorResult.data;
+      } catch (error) {
+        console.warn('获取作者信息失败:', error.message);
+        // 如果作者不存在，使用默认作者信息
+        author = {
+          _id: article.authorId,
+          nickname: '未知作者',
+          avatarUrl: 'https://via.placeholder.com/40x40',
+        };
+      }
+    }
 
     // 获取分类信息
-    const categoryResult = await db.collection('categories').doc(article.categoryId).get();
+    let category = null;
+    if (article.categoryId) {
+      try {
+        const categoryResult = await db.collection('categories').doc(article.categoryId).get();
+        category = categoryResult.data;
+      } catch (error) {
+        console.warn('获取分类信息失败:', error.message);
+        category = {
+          _id: article.categoryId,
+          name: '未分类',
+          slug: 'uncategorized',
+        };
+      }
+    }
 
     // 获取标签信息
     let tags = [];
@@ -50,8 +77,8 @@ exports.main = async (event, context) => {
 
     return {
       ...article,
-      author: authorResult.data,
-      category: categoryResult.data,
+      author,
+      category,
       tags,
     };
   } catch (error) {
